@@ -1,5 +1,6 @@
 This summarizes one of the proposals in Environments WG on how to provide easy installation 
-for demo with the new installer. 
+for demo with the new installer. The demo installer assumes a clean cluster, without Istio
+installed. Upgrading from previous demo installers is not supported. 
 
 A user who wants to use an istio similar with 1.1 demo will only need to type:
 
@@ -13,7 +14,12 @@ To uninstall:
   kubectl delete all -n istio-system -l istio-profile=demo
 ```
 
-The uninstall will not remove the CRDs.
+The uninstall will not remove the CRDs. To also delete the CRDs - which will delete any user config
+using the CRDs:
+
+```
+    kubectl delete crds -l istio-profile=demo
+```
 
 ## TODO
 - demo with separate namespace (citadel still needs to be in istio-system)
