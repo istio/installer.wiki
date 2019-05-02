@@ -12,6 +12,7 @@ To uninstall:
 
 ```
   kubectl delete all -n istio-system -l istio-profile=demo
+  kubectl delete ValidatingWebhookConfiguration  istio-galley
 ```
 
 The uninstall will not remove the CRDs. To also delete the CRDs - which will delete any user config
@@ -20,6 +21,7 @@ using the CRDs:
 ```
     kubectl delete crds -l istio-profile=demo
 ```
+
 
 ## TODO
 - demo with separate namespace (citadel still needs to be in istio-system)
