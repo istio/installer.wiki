@@ -10,7 +10,7 @@ removing the demo installer.
 A user who wants to use an istio similar with 1.1 demo will only need to type:
 
 ```
-  kubectl -k github.com/istio/installer/test/demo
+  kubectl apply -k github.com/istio/installer/test/demo
 ```
 
 To uninstall:
@@ -39,7 +39,7 @@ It involves 3 steps:
 CRD is registered with k8s. This step is also the first step of a 'production' install of Istio.
 
 ```
-  kubectl -k github.com/istio/installer/crds
+  kubectl apply -k github.com/istio/installer/crds
 
 ```
 
@@ -50,13 +50,13 @@ WIP: If you have a 1.1 or 1.0 istio installed in istio-system, this step is opti
 self-signed certs for the webhooks.
 
 ```
-  kubectl -k github.com/istio/kustomize/citadel
+  kubectl apply -k github.com/istio/kustomize/citadel
 ```
 
 3. Install the demo environment in istio-testing:
 
 ```
-  kubectl -k github.com/istio/test/demo/istio-testing
+  kubectl apply -k github.com/istio/test/demo/istio-testing
 ```
 
 At the end of this, you will have an istio environment including all control plane components in
@@ -64,10 +64,19 @@ istio-testing namespace. You can install bookinfo or other applications by eithe
 namespace with 'istio-env: istio-testing' or running istioctl
 
 ```
-istioctl -i istio-testing kube-inject ...
+istioctl apply -i istio-testing kube-inject ...
+```
+Cleanup: 
+
+```
+kubectl delete ns istio-testing
+kubectl delete ValidatingWebhookConfiguration  istio-galley
+kubectl delete MutatingWebhookConfiguration istio-sidecar-injector-istio-testing
+  
 ```
 
-## TODO
+
+# TODO
 - demo with separate namespace (citadel still needs to be in istio-system)
 - fix citadel to allow it to include/exclude namespaces
 - check how much customization can be done to the demo
