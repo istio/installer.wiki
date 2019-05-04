@@ -33,7 +33,7 @@ using the CRDs:
 A slightly harder install allows testing a new release of Istio alongside an existing install, or 
 installing the demo and then installing a 'production' version of Istio. 
 
-It involves 3 steps:
+It involves 4 steps:
 
 1. Install the current CRDs. We are not making backward incompatible changes - this will make sure any new 
 CRD is registered with k8s. This step is also the first step of a 'production' install of Istio.
@@ -52,8 +52,14 @@ self-signed certs for the webhooks.
 ```
   kubectl apply -k github.com/istio/kustomize/citadel
 ```
+3. Optional. Install Galley validation in istio-system. If you have an existing istio installation, it is
+not recommended as it will interfere with the running Istio.
 
-3. Install the demo environment in istio-testing:
+```
+  kubectl apply -k github.com/istio/kustomize/validation
+```
+
+4. Install the Istio demo environment in istio-testing:
 
 ```
   kubectl apply -k github.com/istio/test/demo/istio-testing
@@ -66,6 +72,7 @@ namespace with 'istio-env: istio-testing' or running istioctl
 ```
 istioctl apply -i istio-testing kube-inject ...
 ```
+
 Cleanup: 
 
 ```
