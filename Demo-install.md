@@ -1,11 +1,9 @@
 This summarizes one of the proposals in Environments WG on how to provide easy installation 
 for demo with the new installer.
 
-# The easy option - no existing Istio
+# The easy option - no pre-existing Istio
 
-The easy installation assumes a clean cluster, without Istio
-installed. Upgrading from previous demo installers is not supported, nor installing a full Istio without 
-removing the demo installer. 
+The easy installation assumes a clean cluster, without Istio installed. Upgrading from previous demo installers is not supported, nor installing a full Istio without removing the demo installer. 
 
 A user who wants to use an istio similar with 1.1 demo will only need to type:
 
@@ -21,7 +19,8 @@ To uninstall:
   kubectl delete MutatingWebhookConfiguration istio-sidecar-injector-istio-system
   kubectl delete crds -l istio-profile=demo
 ```
-# Install the 1.2 demo - with existing Istio
+
+# Installing the 1.2 demo - with an existing Istio
 
 This should be used if you have a cluster that runs Istio 1.0 or 1.1, and you want to test 
 Istio 1.2, in preparation for an upgrade. 
