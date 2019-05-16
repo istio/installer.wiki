@@ -8,6 +8,7 @@ The easy installation assumes a clean cluster, without Istio installed. Upgradin
 A user who wants to use an istio similar with 1.1 demo will only need to type:
 
 ```
+  kubectl apply -k github.com/istio/installer/crds
   kubectl apply -k github.com/istio/installer/test/demo
 ```
 
