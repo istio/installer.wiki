@@ -1,6 +1,6 @@
-In Istio 1.2, we are adding the ability to run multiple Istio 'environments', and install 'a-la-carte'.
+In Istio 1.3, we are adding the ability to run multiple Istio 'environments', and install 'a-la-carte'.
 
-This is a different packaging and configuration of the same components we had in 1.1- but user 
+This is a different packaging and configuration of the same components we had in 1.2- but users 
 may run run different versions and configurations, each in a different namespace.
 
 All environments share the root CA, Istio CRDs and discovery (with some caveats), but may have different defaults
