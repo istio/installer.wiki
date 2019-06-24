@@ -19,8 +19,8 @@ permissions to manage Grafana should not be able to escalate it and make changes
 citadel's service account to access its private keys. 
 
 For safe upgrades, we want each config change - including upgrade, but also regular configuration
-changes - to be canaried and tested before it can affect full production. In Istio 1.1 if you make 
-a config change or upgrade, the change will immediately affect all workloads. In 1.2, it is recommended
+changes - to be canaried and tested before it can affect full production. In Istio 1.2 if you make 
+a config change or upgrade, the change will immediately affect all workloads. In 1.3, it is recommended
 that you make the change in the 'testing' environment first, possibly in a different cluster, and roll
 it slowly to 'canary' environment and then 'prod'. You can also maintain separate 'prod' environments
 with different settings and versions - depending on the needs of your workloads. 
