@@ -2,8 +2,8 @@
 
 2. Install micro profile: ```kubectl apply -k github.com/istio/installer/kustomize/micro```
 
-The profile will run only Pilot and Ingress gateway, there is no automatic injection, telemetry
-or security. 
+The profile will run only Pilot and Ingress gateway, in istio-micro namespace. 
+There is no automatic injection, telemetry or Istio certificate management. 
 
 It is recommended to only run this profile in production if the network CNI plugin has 
 built-in encryption ( IPSec, Wireguard, or other secure VPC solutions), since Istio 
