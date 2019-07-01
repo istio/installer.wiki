@@ -13,6 +13,25 @@ Each workload is managed by one specific control plane instance, identified by a
 namespace label to select a specific injector or by using a different kube-inject configuration, selecting
 the desired Pilot and inject options.
 
+# Install
+
+We support multiple mechanisms to install Istio - helm ( template or tiller ), Kustomize, "kubectl apply -k",
+operator. 
+
+For people looking for an easy to install Istio we recommend "kubect apply -k" or kustomize methods.
+
+The installer will provide a set of base configurations that can be used directly with kubectl, with 
+optional kustomization of common settings:
+
+- [Demo](Demo-install) - most features enabled, intended for demos or tests
+- Small (TODO) - a basic installation with most stable config, for a small cluster. Similar with default 
+install in 1.2
+- [Micro](Micro-install) - smallest install, only Pilot and Ingress, with optional manual kube-injection of sidecars. 
+- TBD - more configs
+
+For each configuration user can directly use "kubect apply -k github.com/istio/installer/..." or 
+use a local 'kustomize.yaml' file that customizes the settings.
+
 # Namespaces
 
 The use of namespaces serves multiple goals: 
