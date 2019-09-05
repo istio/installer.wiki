@@ -19,3 +19,5 @@ To uninstall:
   kubectl delete ns istio-system
 ```
 
+The demo install enables most Istio components and uses low cpu requests, it is suitable to try out
+Istio features and testing, but not for production workloads or traffic. 
