@@ -14,9 +14,9 @@ in istio-system namespace:
 To uninstall:
 
 ```
+  kubectl delete ns istio-system
   kubectl delete ValidatingWebhookConfiguration  istio-galley
   kubectl delete MutatingWebhookConfiguration istio-sidecar-injector
-  kubectl delete ns istio-system
 ```
 
 The demo install enables most Istio components and uses low cpu requests, it is suitable to try out
