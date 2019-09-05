@@ -1,11 +1,14 @@
 
 1. Install Istio cluster-wide resources: 
+
   ```kubectl apply -k github.com/istio/installer/kustomize/cluster```
 
 2. Install minimal Istio, consisting of Pilot: 
+
  ```kubectl apply -k github.com/istio/installer/kustomize/minimal```
 
 3. Install Istio Ingress Gateway:
+
  ```kubectl apply -k github.com/istio/installer/kustomize/istio-ingress```
 
 
