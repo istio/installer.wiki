@@ -15,7 +15,7 @@ To uninstall:
 
 ```
   kubectl delete ValidatingWebhookConfiguration  istio-galley
-  kubectl delete MutatingWebhookConfiguration istio-sidecar-injector-istio-system
+  kubectl delete MutatingWebhookConfiguration istio-sidecar-injector
   kubectl delete ns istio-system
 ```
 
